@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home affordability</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 48px; }
+  .kicker { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; }
+  h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 22px; color: #475569; }
+  article {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0 0 22px;
+  }
+  .head { background: #1e293b; color: #fff; padding: 18px 24px; }
+  .head h2 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+  .head p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.75; }
+  .body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 680px) { .body { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .field { margin-bottom: 14px; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+    color: #1e293b;
+  }
+  input:focus, select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  .prefix, .suffix { position: relative; }
+  .prefix input { padding-left: 28px; }
+  .suffix input { padding-right: 28px; }
+  .prefix::before, .suffix::after {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    color: #94a3b8; font-size: 0.9rem; pointer-events: none;
+  }
+  .prefix::before { content: "R"; left: 12px; }
+  .suffix::after { content: "%"; right: 12px; }
+  .hint { margin: 4px 0 0; font-size: 0.75rem; color: #64748b; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.85rem; color: #334155; }
+  .check input { width: auto; margin-top: 3px; }
+  .results { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .row:last-child { border-bottom: none; }
+  .row span:first-child { color: #64748b; font-size: 0.82rem; }
+  .row b { font-size: 0.95rem; text-align: right; }
+  .row.hero { background: #eff6ff; border-radius: 8px; padding: 14px 12px; margin: 6px 0; border-bottom: none; }
+  .row.hero b { color: #2563eb; font-size: 1.35rem; }
+  .below { padding: 0 24px 20px; }
+  .note, .fine, #summary, #warn, #listing-out, #terms {
+    font-size: 0.82rem; color: #475569; margin: 0 0 12px;
+  }
+  #warn:empty, #listing-out:empty { display: none; }
+  #warn { color: #9a3412; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #334155; }
+  footer { font-size: 0.78rem; color: #94a3b8; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">The Boring Investor</p>
+  <h1>Home affordability</h1>
+  <p class="lead">The highest price that still fits the month, and the cash you have on transfer day. Transfer duty comes off the cash. This is not a bank approval.</p>
+
+  <article>
+    <div class="head">
+      <h2>What the month can carry</h2>
+      <p>Three limits, then the cash. The tightest one sets the bond.</p>
+    </div>
+    <div class="body">
+      <div>
+        <div class="field">
+          <label for="gross">Gross household pay, a month</label>
+          <div class="prefix"><input id="gross" type="number" min="0" step="500" value="45000" autocomplete="off"></div>
+          <p class="hint">Before tax. Both salaries, if you are buying together.</p>
+        </div>
+        <div class="field">
+          <label for="take-home">Take-home pay, a month</label>
+          <div class="prefix"><input id="take-home" type="number" min="0" step="500" value="36000" autocomplete="off"></div>
+          <p class="hint">What actually lands. Do not guess the tax here. Use the payslip.</p>
+        </div>
+        <div class="field">
+          <label for="living">Bills that continue, a month</label>
+          <div class="prefix"><input id="living" type="number" min="0" step="100" value="16000" autocomplete="off"></div>
+          <p class="hint">Food, transport, school, medical aid. Leave out the rent that stops. Leave out the new bond.</p>
+        </div>
+        <div class="field">
+          <label for="debts">Repayments that continue, a month</label>
+          <div class="prefix"><input id="debts" type="number" min="0" step="100" value="4500" autocomplete="off"></div>
+          <p class="hint">Car, cards, store accounts, personal loans. The ones you will still be paying.</p>
+        </div>
+        <div class="field">
+          <label for="ownership">Owning the house, a month</label>
+          <div class="prefix"><input id="ownership" type="number" min="0" step="100" value="2500" autocomplete="off"></div>
+          <p class="hint">Rates, levy, homeowners cover, bond admin. These are not the instalment. Zero pretends the house is free to hold.</p>
+        </div>
+        <div class="field">
+          <label for="leftover">Left over after all of that, a month</label>
+          <div class="prefix"><input id="leftover" type="number" min="0" step="100" value="2000" autocomplete="off"></div>
+          <p class="hint">What you still want in the account once the bond is paid. A plan with zero spare is a plan that breaks.</p>
+        </div>
+        <div class="field">
+          <label for="bond-share">Bond, at most this share of gross</label>
+          <div class="suffix"><input id="bond-share" type="number" min="0" max="80" step="1" value="30"></div>
+          <p class="hint">30% is a planning limit. Banks set their own.</p>
+        </div>
+        <div class="field">
+          <label for="all-share">All repayments, at most this share of gross</label>
+          <div class="suffix"><input id="all-share" type="number" min="0" max="80" step="1" value="40"></div>
+          <p class="hint">The bond plus the car and the cards. 40% is a planning limit, not a rule.</p>
+        </div>
+        <div class="field">
+          <label for="cash">Cash on transfer day</label>
+          <div class="prefix"><input id="cash" type="number" min="0" step="1000" value="180000" autocomplete="off"></div>
+          <p class="hint">Savings you can actually pay over. It covers the deposit, the duty, and the attorneys.</p>
+        </div>
+        <div class="field">
+          <label for="rate">Interest rate, a year</label>
+          <div class="suffix"><input id="rate" type="number" min="0" max="30" step="0.05" value="10.75"></div>
+          <p class="hint">Prime was 10.75% on 11 December 2026. Your quote may be prime minus a margin, or plus one.</p>
+        </div>
+        <div class="field">
+          <label for="years">Term</label>
+          <select id="years">
+            <option value="20" selected>20 years</option>
+            <option value="25">25 years</option>
+            <option value="30">30 years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="other-percent">Allowance for attorneys and the deeds office</label>
+          <div class="suffix"><input id="other-percent" type="number" min="0" max="15" step="0.1" value="2.5"></div>
+          <p class="hint">A guess, as a share of the price. Not a tariff. Conveyancer, bond attorney, deeds office, initiation fee.</p>
+        </div>
+        <div class="field">
+          <label for="quote">Or a quote, if you have one</label>
+          <div class="prefix"><input id="quote" type="number" min="0" step="500" autocomplete="off"></div>
+          <p class="hint">Fills in over the percent. A quote is for one price, so treat it as rough while you are still searching.</p>
+        </div>
+        <div class="field">
+          <label class="check"><input id="vat" type="checkbox"> The seller is a VAT vendor. No transfer duty. VAT is already in the price.</label>
+        </div>
+      </div>
+      <div>
+        <div class="results">
+          <div class="row hero"><span>Highest price</span><b id="price">—</b></div>
+          <div class="row"><span>Bond instalment</span><b id="instalment">—</b></div>
+          <div class="row"><span>Loan</span><b id="loan">—</b></div>
+          <div class="row"><span>Deposit, from the cash</span><b id="deposit">—</b></div>
+          <div class="row"><span>Transfer duty</span><b id="duty">—</b></div>
+          <div class="row"><span>Attorneys and deeds</span><b id="other">—</b></div>
+          <div class="row"><span>Interest over the term</span><b id="interest">—</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="below">
+      <p id="summary"></p>
+      <p id="warn"></p>
+      <p class="note" id="cap"></p>
+      <p class="note">With R50 000 more cash, the price is <b id="more-cash">—</b>. If the month could spare another R1 000 for the bond, the price is <b id="more-month">—</b>.</p>
+      <p class="note" id="terms"></p>
+      <div class="field">
+        <label for="listing">A listing, if you are looking at one</label>
+        <div class="prefix"><input id="listing" type="number" min="0" step="1000" autocomplete="off"></div>
+      </div>
+      <p id="listing-out"></p>
+      <details>
+        <summary>Where the numbers come from</summary>
+        <p class="fine">Interest is the quoted annual rate divided by 12, which is how a bond instalment is usually worked out. The bond covers the price only, not the fees.</p>
+        <p class="fine">Transfer duty is the SARS table for a person buying property. The year that started on 1 April 2026 did not change the table published for the year before it. Duty on R1 500 000 is R8 700. Duty starts after R1 210 000.</p>
+        <p class="fine">Prime of 10.75% is the Reserve Bank prime lending rate on 11 December 2026. It will move. Type the rate on the quote.</p>
+        <p class="fine">The 30% and 40% shares are not the National Credit Act, and they are not a particular bank. A bank also applies its own minimum living costs, which can be higher than the bills you type.</p>
+        <p class="fine">Life cover, the monthly service fee, and the initiation fee are outside the instalment unless you put the monthly ones under owning the house, and the once-off ones in the quote.</p>
+      </details>
+    </div>
+  </article>
+  <footer>An estimate for a household, not an offer of credit.</footer>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
